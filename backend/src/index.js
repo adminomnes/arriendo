@@ -21,8 +21,16 @@ const cotizacionesRoutes = require('./routes/cotizaciones');
 const app = express();
 const PORT = process.env.PORT || 4000;
 
+const allowedOrigins = [
+  'http://localhost:5173',
+  'http://localhost:4000',
+  'https://arriendos-cofre-godoy.pages.dev',
+  'https://arriendo.omnesholding.cl',
+  process.env.FRONTEND_URL,
+].filter(Boolean);
+
 app.use(cors({
-  origin: process.env.FRONTEND_URL || 'http://localhost:5173',
+  origin: (origin, cb) => { cb(null, !origin || allowedOrigins.includes(origin)); },
   credentials: true
 }));
 app.use(express.json());
