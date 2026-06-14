@@ -1,0 +1,20 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply antialiased;
+  }
+}
+
+.fc-event {
+  cursor: pointer !important;
+}
+
+.fc-daygrid-day-frame {
+  min-height: 80px;
+}
